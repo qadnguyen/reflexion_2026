@@ -1,0 +1,31 @@
+{
+  "files": [
+    "content/geo/QUELLEN.json",
+    "content/geo/europe.json",
+    "content/geo/places.json",
+    "content/texte.json",
+    "py/reflexion/__init__.py",
+    "py/reflexion/chapters.py",
+    "py/reflexion/charts.py",
+    "py/reflexion/data/sterbetafel_2023_2025.json",
+    "py/reflexion/forms.py",
+    "py/reflexion/geo.py",
+    "py/reflexion/icons.py",
+    "py/reflexion/kapitel1.py",
+    "py/reflexion/kapitel2.py",
+    "py/reflexion/kapitel3.py",
+    "py/reflexion/kapitel4.py",
+    "py/reflexion/kapitel5.py",
+    "py/reflexion/kapitel6.py",
+    "py/reflexion/lifetime.py",
+    "py/reflexion/lists.py",
+    "py/reflexion/markup.py",
+    "py/reflexion/model.py",
+    "py/reflexion/people.py",
+    "py/reflexion/registry.py",
+    "py/reflexion/report.py",
+    "py/reflexion/texts.py",
+    "py/reflexion/views.py",
+    "py/reflexion/webapp.py"
+  ]
+}

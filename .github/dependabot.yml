@@ -1,0 +1,10 @@
+# Hält die (per SHA gepinnten) GitHub Actions aktuell. Python/npm-Abhängigkeiten gibt es im Browser nicht.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    groups:
+      actions:
+        patterns: ["*"]

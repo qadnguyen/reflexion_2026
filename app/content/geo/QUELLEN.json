@@ -1,0 +1,25 @@
+{
+  "abgerufen": "2026-12-19",
+  "natural_earth": {
+    "datei": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_50m_admin_0_countries.geojson",
+    "sha256": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+    "lizenz": "gemeinfrei (Public Domain)",
+    "hinweis": "Kartengrundlage: Natural Earth (naturalearthdata.com), gemeinfrei. Grenzverläufe ohne Gewähr."
+  },
+  "geonames": {
+    "cities15000.zip": {
+      "url": "https://download.geonames.org/export/dump/cities15000.zip",
+      "sha256": "86ba3b72f67ca54debfae3c7a097da5759c7c411de2d7ef78d7e7372f0651032"
+    },
+    "countryInfo.txt": {
+      "url": "https://download.geonames.org/export/dump/countryInfo.txt",
+      "sha256": "79f8f59ea01cbb40438bf1856dd6c2ff201f03f8fc72d0530b2646aaf603ef04"
+    },
+    "alternateNamesV2.zip": {
+      "url": "https://download.geonames.org/export/dump/alternateNamesV2.zip",
+      "sha256": "7a47c66d56cebfdf330bc9bad3daeaaa5fad68e024a5c8b053a1a7639453416e"
+    }
+  },
+  "geonames_lizenz": "Ortsdaten: GeoNames (geonames.org), Lizenz CC BY 4.0 (creativecommons.org/licenses/by/4.0), gefiltert und gekürzt.",
+  "filter": "ohne Stadtteile (PPLX); DE/AT/CH alle Orte ≥ 15.000 Einw.; Europa ≥ 100.000 Einw.; Hauptstädte weltweit; Länder (Natural Earth)"
+}

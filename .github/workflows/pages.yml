@@ -1,0 +1,116 @@
+# Testet die Python-Logik und veröffentlicht den Ordner app/ auf GitHub Pages.
+# Actions sind auf Commit-SHAs gepinnt (Tag als Kommentar); Dependabot hält sie aktuell.
+name: Test & Deploy (GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# Standard: nur Lesen. Schreibrechte bekommt ausschließlich der Deploy-Job.
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Python einrichten
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          # Gleiche Python-Version wie im Browser (Pyodide 314.0.8 = CPython 3.14).
+          python-version: "3.14"
+
+      - name: pytest installieren
+        run: python -m pip install --disable-pip-version-check "pytest==9.2.0"
+
+      - name: Tests ausführen
+        run: |
+          if [ ! -d tests ]; then
+            echo "::notice::Kein tests/-Ordner – Tests übersprungen."
+            exit 0
+          fi
+          set +e
+          python -m pytest -q
+          rc=$?
+          # Exit-Code 5 = keine Tests gefunden -> kein Fehler
+          if [ "$rc" -eq 5 ]; then echo "::notice::Keine Tests gefunden."; exit 0; fi
+          exit $rc
+
+      - name: Pyodide-Dateien prüfen (sha256)
+        run: python3 scripts/fetch_pyodide.py --check
+
+      - name: Sicherheits-Checks (CSP, keine Fremd-Skripte, keine Nutzerdaten)
+        run: |
+          fail=0
+          # Jede HTML-Datei braucht eine CSP per <meta>, ohne 'unsafe-eval' / 'unsafe-inline' / fremde Hosts
+          python3 - <<'PY' || fail=1
+          import pathlib, re, sys
+          bad = 0
+          for f in pathlib.Path("app").rglob("*.html"):
+              if "vendor" in f.parts:
+                  continue
+              m = re.search(r'http-equiv=["\']Content-Security-Policy["\'][^>]*?content=(["\'])(.*?)\1', f.read_text(encoding="utf-8"), re.I | re.S)
+              if not m:
+                  print(f"::error file={f}::Keine CSP-<meta> gefunden"); bad = 1; continue
+              csp = m.group(2)
+              for token in ("'unsafe-eval'", "'unsafe-inline'", "http:", "https:", "*"):
+                  if re.search(r"(^|\s)" + re.escape(token) + r"(\s|;|$)", csp):
+                      print(f"::error file={f}::CSP enthält {token}"); bad = 1
+          sys.exit(bad)
+          PY
+          # Keine externen Skripte/Styles/Fonts (außerhalb von app/vendor)
+          if grep -rnEi "(src|href)=[\"']https?://" app --include='*.html' --include='*.css' --include='*.js' --exclude-dir=vendor; then
+            echo "::error::Externe Ressource gefunden – alles muss selbst gehostet sein."; fail=1
+          fi
+          if grep -rnEi "pyscript\.net|cdn\.jsdelivr|unpkg\.com|fonts\.googleapis|fonts\.gstatic" app --exclude-dir=vendor; then
+            echo "::error::CDN-/PyScript-/Webfont-Referenz gefunden."; fail=1
+          fi
+          # Keine exportierten Nutzerdaten oder Secrets im Veröffentlichungsordner
+          if find app -name '*.reflexion.json' -o -name '.env' -o -name '*.pem' -o -name '*.key' | grep .; then
+            echo "::error::Nutzerdaten/Secrets im app/-Ordner."; fail=1
+          fi
+          exit $fail
+
+  deploy:
+    # Nur bei Push auf main bzw. manuellem Start – nie aus Pull Requests.
+    if: github.event_name != 'pull_request'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Pages konfigurieren
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: app/ als Pages-Artefakt hochladen
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: app/
+
+      - name: Auf GitHub Pages veröffentlichen
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

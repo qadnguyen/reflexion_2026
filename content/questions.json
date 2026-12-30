@@ -1,0 +1,836 @@
+{
+  "version": 1,
+  "year": 2026,
+  "life_areas": [
+    {
+      "id": "gesundheit",
+      "label": "Gesundheit & Körper"
+    },
+    {
+      "id": "innere_balance",
+      "label": "Innere Balance & Gefühle"
+    },
+    {
+      "id": "liebe_naehe",
+      "label": "Liebe & Nähe"
+    },
+    {
+      "id": "familie_freunde",
+      "label": "Familie & Freundschaften"
+    },
+    {
+      "id": "arbeit",
+      "label": "Arbeit & Beruf"
+    },
+    {
+      "id": "finanzen",
+      "label": "Finanzen & Sicherheit"
+    },
+    {
+      "id": "wachstum",
+      "label": "Lernen & Persönliches Wachstum"
+    },
+    {
+      "id": "freizeit",
+      "label": "Freizeit, Spaß & Erholung"
+    },
+    {
+      "id": "zuhause",
+      "label": "Zuhause & Umfeld"
+    }
+  ],
+  "modules": [
+    {
+      "id": "ankommen",
+      "title": "Ankommen",
+      "intro": "Schön, dass du dir diese Zeit nimmst. Bevor du zurückblickst: kurz innehalten und spüren, wie es dir gerade geht. Es gibt hier keine richtigen oder falschen Antworten, und jede Frage kannst du überspringen.",
+      "method": "Achtsamer Check-in als Einstieg; die Befindlichkeit zu Beginn und am Ende (Modul „Abschluss“) macht sichtbar, was die Reflexion mit dir gemacht hat.",
+      "estimated_minutes": 3,
+      "questions": [
+        {
+          "id": "ankommen_befinden",
+          "type": "scale",
+          "prompt": "Wie geht es dir in diesem Moment?",
+          "help": "Nimm drei ruhige Atemzüge und antworte dann aus dem Bauch heraus. Es geht um jetzt, nicht um das ganze Jahr.",
+          "optional": true,
+          "scale": {
+            "min": 1,
+            "max": 10,
+            "min_label": "gar nicht gut",
+            "max_label": "sehr gut"
+          },
+          "dashboard": "checkin_mood"
+        },
+        {
+          "id": "ankommen_jahr_ton",
+          "type": "choice",
+          "prompt": "Wenn du an 2026 als Ganzes denkst – wie war es für dich?",
+          "help": "Eine grobe Einordnung genügt. Auch schwere Jahre verdienen einen ehrlichen, freundlichen Blick zurück – du musst nichts schönreden.",
+          "optional": true,
+          "options": [
+            {
+              "id": "eher_leicht",
+              "label": "Eher leicht und gut"
+            },
+            {
+              "id": "gemischt",
+              "label": "Gemischt – Höhen und Tiefen"
+            },
+            {
+              "id": "eher_schwer",
+              "label": "Eher schwer"
+            },
+            {
+              "id": "keine_angabe",
+              "label": "Möchte ich nicht einordnen"
+            }
+          ],
+          "dashboard": "year_tone"
+        },
+        {
+          "id": "ankommen_absicht",
+          "type": "text",
+          "prompt": "Was wünschst du dir von dieser Reflexion?",
+          "help": "Zum Beispiel: Klarheit, Abschluss, Dankbarkeit spüren, Ideen für 2027 – oder einfach ein ruhiger Abend mit dir selbst.",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "rueckblick",
+      "title": "Zurückblicken",
+      "intro": "Jetzt reist du einmal durch dein Jahr. Erst zu den schönen Momenten, dann Monat für Monat. Dein Gedächtnis ist dabei nicht perfekt – das ist in Ordnung, es geht um dein Erleben, nicht um Statistik.",
+      "method": "Savoring (Bryant & Veroff, 2007) und retrospektive Stimmungsbewertung; die Monatskurve wirkt dem Peak-End-Effekt (Kahneman et al., 1993) entgegen, bei dem einzelne Spitzen und das Ende die Gesamterinnerung dominieren.",
+      "estimated_minutes": 12,
+      "questions": [
+        {
+          "id": "rueckblick_highlights",
+          "type": "list",
+          "prompt": "Was waren deine schönsten Momente 2026?",
+          "help": "Kalender, Fotos oder Chatverläufe können deinem Gedächtnis auf die Sprünge helfen. Große und kleine Momente zählen gleich.",
+          "optional": true,
+          "max_items": 5,
+          "dashboard": "highlights"
+        },
+        {
+          "id": "rueckblick_hoehepunkt",
+          "type": "longtext",
+          "prompt": "Such dir einen dieser Momente aus und erinnere dich mit allen Sinnen daran: Wo warst du, wer war dabei, was hast du gesehen, gehört, gefühlt?",
+          "help": "Das ist „Savoring“ – bewusstes Nachkosten. Lass dir eine Minute Zeit, bevor du schreibst. Stichworte reichen.",
+          "optional": true,
+          "dashboard": "peak_moment"
+        },
+        {
+          "id": "mood_2026_01",
+          "type": "scale",
+          "prompt": "Wie ging es dir im Januar?",
+          "help": "Der Jahresstart: Wie bist du in 2026 hineingekommen? Die erste Bauchantwort reicht; überspring Monate, an die du dich nicht erinnerst.",
+          "optional": true,
+          "scale": {
+            "min": 1,
+            "max": 10,
+            "min_label": "sehr schwer",
+            "max_label": "sehr gut"
+          },
+          "dashboard": "mood_timeline"
+        },
+        {
+          "id": "mood_2026_02",
+          "type": "scale",
+          "prompt": "Wie ging es dir im Februar?",
+          "help": "Späte Winterwochen – vielleicht Fasching/Karneval, vielleicht einfach Alltag. Die erste Bauchantwort reicht; überspring Monate, an die du dich nicht erinnerst.",
+          "optional": true,
+          "scale": {
+            "min": 1,
+            "max": 10,
+            "min_label": "sehr schwer",
+            "max_label": "sehr gut"
+          },
+          "dashboard": "mood_timeline"
+        },
+        {
+          "id": "mood_2026_03",
+          "type": "scale",
+          "prompt": "Wie ging es dir im März?",
+          "help": "Die Tage werden länger, der Frühling kündigt sich an. Die erste Bauchantwort reicht; überspring Monate, an die du dich nicht erinnerst.",
+          "optional": true,
+          "scale": {
+            "min": 1,
+            "max": 10,
+            "min_label": "sehr schwer",
+            "max_label": "sehr gut"
+          },
+          "dashboard": "mood_timeline"
+        },
+        {
+          "id": "mood_2026_04",
+          "type": "scale",
+          "prompt": "Wie ging es dir im April?",
+          "help": "Frühling, Ostern, vielleicht ein paar freie Tage. Die erste Bauchantwort reicht; überspring Monate, an die du dich nicht erinnerst.",
+          "optional": true,
+          "scale": {
+            "min": 1,
+            "max": 10,
+            "min_label": "sehr schwer",
+            "max_label": "sehr gut"
+          },
+          "dashboard": "mood_timeline"
+        },
+        {
+          "id": "mood_2026_05",
+          "type": "scale",
+          "prompt": "Wie ging es dir im Mai?",
+          "help": "Brückentage, erstes Draußensein, Blühen. Die erste Bauchantwort reicht; überspring Monate, an die du dich nicht erinnerst.",
+          "optional": true,
+          "scale": {
+            "min": 1,
+            "max": 10,
+            "min_label": "sehr schwer",
+            "max_label": "sehr gut"
+          },
+          "dashboard": "mood_timeline"
+        },
+        {
+          "id": "mood_2026_06",
+          "type": "scale",
+          "prompt": "Wie ging es dir im Juni?",
+          "help": "Die längsten Tage des Jahres, Sommeranfang. Die erste Bauchantwort reicht; überspring Monate, an die du dich nicht erinnerst.",
+          "optional": true,
+          "scale": {
+            "min": 1,
+            "max": 10,
+            "min_label": "sehr schwer",
+            "max_label": "sehr gut"
+          },
+          "dashboard": "mood_timeline"
+        },
+        {
+          "id": "mood_2026_07",
+          "type": "scale",
+          "prompt": "Wie ging es dir im Juli?",
+          "help": "Hochsommer – Urlaub, Hitze, Ferien oder gerade nicht. Die erste Bauchantwort reicht; überspring Monate, an die du dich nicht erinnerst.",
+          "optional": true,
+          "scale": {
+            "min": 1,
+            "max": 10,
+            "min_label": "sehr schwer",
+            "max_label": "sehr gut"
+          },
+          "dashboard": "mood_timeline"
+        },
+        {
+          "id": "mood_2026_08",
+          "type": "scale",
+          "prompt": "Wie ging es dir im August?",
+          "help": "Spätsommer – was war in diesen Wochen los? Die erste Bauchantwort reicht; überspring Monate, an die du dich nicht erinnerst.",
+          "optional": true,
+          "scale": {
+            "min": 1,
+            "max": 10,
+            "min_label": "sehr schwer",
+            "max_label": "sehr gut"
+          },
+          "dashboard": "mood_timeline"
+        },
+        {
+          "id": "mood_2026_09",
+          "type": "scale",
+          "prompt": "Wie ging es dir im September?",
+          "help": "Für viele ein kleiner Neustart nach dem Sommer. Die erste Bauchantwort reicht; überspring Monate, an die du dich nicht erinnerst.",
+          "optional": true,
+          "scale": {
+            "min": 1,
+            "max": 10,
+            "min_label": "sehr schwer",
+            "max_label": "sehr gut"
+          },
+          "dashboard": "mood_timeline"
+        },
+        {
+          "id": "mood_2026_10",
+          "type": "scale",
+          "prompt": "Wie ging es dir im Oktober?",
+          "help": "Herbst, Ernte, kürzere Tage. Die erste Bauchantwort reicht; überspring Monate, an die du dich nicht erinnerst.",
+          "optional": true,
+          "scale": {
+            "min": 1,
+            "max": 10,
+            "min_label": "sehr schwer",
+            "max_label": "sehr gut"
+          },
+          "dashboard": "mood_timeline"
+        },
+        {
+          "id": "mood_2026_11",
+          "type": "scale",
+          "prompt": "Wie ging es dir im November?",
+          "help": "Oft die dunkelste, stillste Zeit des Jahres. Die erste Bauchantwort reicht; überspring Monate, an die du dich nicht erinnerst.",
+          "optional": true,
+          "scale": {
+            "min": 1,
+            "max": 10,
+            "min_label": "sehr schwer",
+            "max_label": "sehr gut"
+          },
+          "dashboard": "mood_timeline"
+        },
+        {
+          "id": "mood_2026_12",
+          "type": "scale",
+          "prompt": "Wie ging es dir im Dezember?",
+          "help": "Der Monat ist noch nicht vorbei – bewerte, wie er bis jetzt war. Die erste Bauchantwort reicht; überspring Monate, an die du dich nicht erinnerst.",
+          "optional": true,
+          "scale": {
+            "min": 1,
+            "max": 10,
+            "min_label": "sehr schwer",
+            "max_label": "sehr gut"
+          },
+          "dashboard": "mood_timeline"
+        },
+        {
+          "id": "rueckblick_schwer",
+          "type": "longtext",
+          "prompt": "Was war 2026 schwer für dich?",
+          "help": "Ganz freiwillig. Du kannst so viel oder so wenig schreiben, wie sich gut anfühlt – auch nur ein Wort. Wenn es gerade zu viel ist, überspring die Frage oder mach eine Pause.",
+          "optional": true,
+          "dashboard": "challenges"
+        }
+      ]
+    },
+    {
+      "id": "lebensrad",
+      "title": "Lebensrad",
+      "intro": "Das Lebensrad zeigt dir auf einen Blick, wie ausgewogen sich deine Lebensbereiche angefühlt haben. Ein Rad muss nicht überall 10 sein – es geht ums Hinschauen, nicht ums Bewerten.",
+      "method": "Wheel of Life – ein verbreitetes Coaching-Werkzeug (zurückgeführt auf Paul J. Meyer). Kein validierter Test, sondern ein Gesprächs- und Selbstreflexionsanker.",
+      "estimated_minutes": 8,
+      "questions": [
+        {
+          "id": "lebensrad_gesundheit",
+          "type": "scale",
+          "prompt": "Gesundheit & Körper: Wie zufrieden warst du 2026 mit diesem Bereich?",
+          "help": "Schlaf, Bewegung, Ernährung, Energie – und wie du mit Krankheit oder Beschwerden zurechtgekommen bist.",
+          "optional": true,
+          "scale": {
+            "min": 1,
+            "max": 10,
+            "min_label": "gar nicht zufrieden",
+            "max_label": "rundum zufrieden"
+          },
+          "life_area": "gesundheit",
+          "dashboard": "life_wheel"
+        },
+        {
+          "id": "lebensrad_innere_balance",
+          "type": "scale",
+          "prompt": "Innere Balance & Gefühle: Wie zufrieden warst du 2026 mit diesem Bereich?",
+          "help": "Wie ruhig, stabil und bei dir hast du dich gefühlt? Stress, Sorgen, Freude, Gelassenheit.",
+          "optional": true,
+          "scale": {
+            "min": 1,
+            "max": 10,
+            "min_label": "gar nicht zufrieden",
+            "max_label": "rundum zufrieden"
+          },
+          "life_area": "innere_balance",
+          "dashboard": "life_wheel"
+        },
+        {
+          "id": "lebensrad_liebe_naehe",
+          "type": "scale",
+          "prompt": "Liebe & Nähe: Wie zufrieden warst du 2026 mit diesem Bereich?",
+          "help": "Partnerschaft, Romantik, Zärtlichkeit – oder wie zufrieden du mit deinem Single-Leben warst. Wenn dieser Bereich für dich gerade nicht passt, überspring ihn einfach.",
+          "optional": true,
+          "scale": {
+            "min": 1,
+            "max": 10,
+            "min_label": "gar nicht zufrieden",
+            "max_label": "rundum zufrieden"
+          },
+          "life_area": "liebe_naehe",
+          "dashboard": "life_wheel"
+        },
+        {
+          "id": "lebensrad_familie_freunde",
+          "type": "scale",
+          "prompt": "Familie & Freundschaften: Wie zufrieden warst du 2026 mit diesem Bereich?",
+          "help": "Verbundenheit, gemeinsame Zeit, Unterstützung – geben und bekommen.",
+          "optional": true,
+          "scale": {
+            "min": 1,
+            "max": 10,
+            "min_label": "gar nicht zufrieden",
+            "max_label": "rundum zufrieden"
+          },
+          "life_area": "familie_freunde",
+          "dashboard": "life_wheel"
+        },
+        {
+          "id": "lebensrad_arbeit",
+          "type": "scale",
+          "prompt": "Arbeit & Beruf: Wie zufrieden warst du 2026 mit diesem Bereich?",
+          "help": "Job, Ausbildung, Studium, Ehrenamt, Care-Arbeit – alles, worin du Arbeitskraft steckst.",
+          "optional": true,
+          "scale": {
+            "min": 1,
+            "max": 10,
+            "min_label": "gar nicht zufrieden",
+            "max_label": "rundum zufrieden"
+          },
+          "life_area": "arbeit",
+          "dashboard": "life_wheel"
+        },
+        {
+          "id": "lebensrad_finanzen",
+          "type": "scale",
+          "prompt": "Finanzen & Sicherheit: Wie zufrieden warst du 2026 mit diesem Bereich?",
+          "help": "Nicht der Kontostand zählt, sondern wie sicher und handlungsfähig du dich gefühlt hast.",
+          "optional": true,
+          "scale": {
+            "min": 1,
+            "max": 10,
+            "min_label": "gar nicht zufrieden",
+            "max_label": "rundum zufrieden"
+          },
+          "life_area": "finanzen",
+          "dashboard": "life_wheel"
+        },
+        {
+          "id": "lebensrad_wachstum",
+          "type": "scale",
+          "prompt": "Lernen & Persönliches Wachstum: Wie zufrieden warst du 2026 mit diesem Bereich?",
+          "help": "Neues gelernt, dich weiterentwickelt, Horizonte erweitert – auch im Kleinen.",
+          "optional": true,
+          "scale": {
+            "min": 1,
+            "max": 10,
+            "min_label": "gar nicht zufrieden",
+            "max_label": "rundum zufrieden"
+          },
+          "life_area": "wachstum",
+          "dashboard": "life_wheel"
+        },
+        {
+          "id": "lebensrad_freizeit",
+          "type": "scale",
+          "prompt": "Freizeit, Spaß & Erholung: Wie zufrieden warst du 2026 mit diesem Bereich?",
+          "help": "Hobbys, Erholung, Abenteuer, einfach mal nichts tun.",
+          "optional": true,
+          "scale": {
+            "min": 1,
+            "max": 10,
+            "min_label": "gar nicht zufrieden",
+            "max_label": "rundum zufrieden"
+          },
+          "life_area": "freizeit",
+          "dashboard": "life_wheel"
+        },
+        {
+          "id": "lebensrad_zuhause",
+          "type": "scale",
+          "prompt": "Zuhause & Umfeld: Wie zufrieden warst du 2026 mit diesem Bereich?",
+          "help": "Wohnung, Nachbarschaft, Stadt oder Dorf – wie wohl hast du dich dort gefühlt?",
+          "optional": true,
+          "scale": {
+            "min": 1,
+            "max": 10,
+            "min_label": "gar nicht zufrieden",
+            "max_label": "rundum zufrieden"
+          },
+          "life_area": "zuhause",
+          "dashboard": "life_wheel"
+        },
+        {
+          "id": "lebensrad_fokus_2027",
+          "type": "multichoice",
+          "prompt": "Welchen Bereichen möchtest du 2027 mehr Aufmerksamkeit schenken? (höchstens 3)",
+          "help": "Nicht automatisch die niedrigsten Werte – sondern die, bei denen eine Veränderung dir am meisten bedeuten würde.",
+          "optional": true,
+          "max_items": 3,
+          "options": [
+            {
+              "id": "gesundheit",
+              "label": "Gesundheit & Körper"
+            },
+            {
+              "id": "innere_balance",
+              "label": "Innere Balance & Gefühle"
+            },
+            {
+              "id": "liebe_naehe",
+              "label": "Liebe & Nähe"
+            },
+            {
+              "id": "familie_freunde",
+              "label": "Familie & Freundschaften"
+            },
+            {
+              "id": "arbeit",
+              "label": "Arbeit & Beruf"
+            },
+            {
+              "id": "finanzen",
+              "label": "Finanzen & Sicherheit"
+            },
+            {
+              "id": "wachstum",
+              "label": "Lernen & Persönliches Wachstum"
+            },
+            {
+              "id": "freizeit",
+              "label": "Freizeit, Spaß & Erholung"
+            },
+            {
+              "id": "zuhause",
+              "label": "Zuhause & Umfeld"
+            }
+          ],
+          "dashboard": "focus_areas_2027"
+        }
+      ]
+    },
+    {
+      "id": "dankbarkeit",
+      "title": "Würdigen & Danken",
+      "intro": "Dankbarkeit heißt nicht, dass alles gut war. Es heißt, das Gute bewusst wahrzunehmen – neben allem anderen, was auch da war.",
+      "method": "Gratitude Journaling / Counting Blessings (Emmons & McCullough, 2003), Dankbarkeitsbrief (Seligman et al., 2005; Toepfer et al., 2012) und Mental Subtraction (Koo et al., 2008).",
+      "estimated_minutes": 12,
+      "questions": [
+        {
+          "id": "dank_menschen",
+          "type": "list",
+          "prompt": "Für welche Menschen bist du 2026 dankbar?",
+          "help": "Schreib dazu, wofür genau – je konkreter, desto stärker wirkt es („Lena, weil sie mich im März jeden Tag angerufen hat“).",
+          "optional": true,
+          "max_items": 5,
+          "life_area": "familie_freunde",
+          "dashboard": "gratitude"
+        },
+        {
+          "id": "dank_erlebnisse",
+          "type": "list",
+          "prompt": "Für welche Erlebnisse und Momente bist du dankbar?",
+          "help": "Das können große Ereignisse sein oder ein besonders guter Nachmittag.",
+          "optional": true,
+          "max_items": 5,
+          "life_area": "freizeit",
+          "dashboard": "gratitude"
+        },
+        {
+          "id": "dank_kleine_dinge",
+          "type": "list",
+          "prompt": "Welche kleinen, alltäglichen Dinge haben dein Jahr schöner gemacht?",
+          "help": "Der erste Kaffee, ein Lied, ein Weg durch den Park, ein Lieblingsessen – das Unscheinbare zählt hier besonders.",
+          "optional": true,
+          "max_items": 5,
+          "dashboard": "gratitude"
+        },
+        {
+          "id": "dank_kategorien",
+          "type": "multichoice",
+          "prompt": "Woraus hast du 2026 am meisten Dankbarkeit geschöpft?",
+          "help": "Wähle alles, was passt. Die Auswertung zeigt dir, wo deine Quellen liegen.",
+          "optional": true,
+          "options": [
+            {
+              "id": "menschen",
+              "label": "Menschen"
+            },
+            {
+              "id": "erlebnisse",
+              "label": "Erlebnisse"
+            },
+            {
+              "id": "natur",
+              "label": "Natur"
+            },
+            {
+              "id": "gesundheit",
+              "label": "Gesundheit"
+            },
+            {
+              "id": "wachstum",
+              "label": "Wachstum & Lernen"
+            },
+            {
+              "id": "kleine_dinge",
+              "label": "Kleine Dinge"
+            },
+            {
+              "id": "sicherheit",
+              "label": "Sicherheit & Zuhause"
+            },
+            {
+              "id": "sinn",
+              "label": "Sinn, Glaube oder Spiritualität"
+            }
+          ],
+          "dashboard": "gratitude_categories"
+        },
+        {
+          "id": "dank_ohne",
+          "type": "longtext",
+          "prompt": "Stell dir vor, ein bestimmtes gutes Ereignis oder ein Mensch hätte 2026 in deinem Leben gefehlt. Wie wäre dein Jahr dann verlaufen?",
+          "help": "„Mental Subtraction“: Das Wegdenken macht oft sichtbarer, wie wenig selbstverständlich etwas war. Wähle bewusst etwas Positives.",
+          "optional": true
+        },
+        {
+          "id": "dank_brief",
+          "type": "longtext",
+          "prompt": "Schreib einen kurzen Dankesbrief an einen Menschen, der dir 2026 etwas bedeutet hat.",
+          "help": "Ob du ihn abschickst, vorliest oder nur für dich behältst, entscheidest du später. Forschung zeigt: Empfänger freuen sich meist deutlich mehr, als Schreibende erwarten. Der Text bleibt auf deinem Gerät.",
+          "optional": true,
+          "life_area": "familie_freunde",
+          "dashboard": "gratitude_letter"
+        }
+      ]
+    },
+    {
+      "id": "lernen",
+      "title": "Lernen & Wachsen",
+      "intro": "Jedes Jahr hinterlässt Spuren – manche sichtbar, manche erst im Rückblick. Hier schaust du, was du gelernt hast und worauf du stolz sein darfst.",
+      "method": "Ressourcen- und Stärkenorientierung aus dem Coaching; Self-Compassion nach Kristin Neff (2003) für den Umgang mit Fehlern und Schwerem.",
+      "estimated_minutes": 8,
+      "questions": [
+        {
+          "id": "lernen_stolz",
+          "type": "list",
+          "prompt": "Worauf bist du 2026 stolz?",
+          "help": "Auch Durchhalten, Grenzen setzen oder um Hilfe bitten sind Leistungen. Nichts ist zu klein.",
+          "optional": true,
+          "max_items": 5,
+          "life_area": "wachstum",
+          "dashboard": "proud"
+        },
+        {
+          "id": "lernen_erkenntnis",
+          "type": "text",
+          "prompt": "Was ist die wichtigste Erkenntnis, die du aus 2026 mitnimmst?",
+          "help": "Über dich, andere Menschen, das Leben. Ein Satz genügt.",
+          "optional": true,
+          "life_area": "wachstum",
+          "dashboard": "insight"
+        },
+        {
+          "id": "lernen_gemeistert",
+          "type": "longtext",
+          "prompt": "Welche Herausforderung hast du 2026 gemeistert – oder bist du noch dabei zu meistern? Was hat dir dabei geholfen?",
+          "help": "Denk an innere Stärken (z. B. Geduld, Humor) und äußere Hilfe (Menschen, Routinen, Orte).",
+          "optional": true
+        },
+        {
+          "id": "lernen_selbstmitgefuehl",
+          "type": "longtext",
+          "prompt": "Was würdest du einer guten Freundin oder einem guten Freund sagen, die oder der genau dein Jahr 2026 erlebt hätte?",
+          "help": "Schreib es dann an dich selbst. Selbstmitgefühl heißt: dir mit derselben Freundlichkeit zu begegnen, die du anderen schenkst – gerade bei Fehlern oder Schmerz.",
+          "optional": true,
+          "life_area": "innere_balance"
+        }
+      ]
+    },
+    {
+      "id": "loslassen",
+      "title": "Loslassen",
+      "intro": "Bevor du nach vorn schaust: Was darf in 2026 bleiben? Loslassen heißt nicht vergessen – sondern entscheiden, was du nicht weiter mittragen willst.",
+      "method": "Abschlussritual aus der Coaching-Praxis, inspiriert von Akzeptanz- und Commitment-Therapie (ACT; Hayes et al.): Akzeptieren, was war, und Energie frei machen für das, was wichtig ist.",
+      "estimated_minutes": 5,
+      "questions": [
+        {
+          "id": "loslassen_liste",
+          "type": "list",
+          "prompt": "Was möchtest du in 2026 zurücklassen?",
+          "help": "Gewohnheiten, Sorgen, Erwartungen, alte Geschichten über dich selbst. Wenn du magst, schreib es zusätzlich auf Papier und zerreiß es danach.",
+          "optional": true,
+          "max_items": 5,
+          "dashboard": "let_go"
+        },
+        {
+          "id": "loslassen_mitnehmen",
+          "type": "text",
+          "prompt": "Und was nimmst du ganz bewusst mit ins neue Jahr?",
+          "help": "Eine Haltung, eine Freundschaft, eine Gewohnheit, ein Gefühl.",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "ausrichten",
+      "title": "Ausrichten 2027",
+      "intro": "Statt einer langen Liste guter Vorsätze: ein klarer Kompass (deine Werte), ein Bild davon, wie es gut werden kann, und ein einziger, gut durchdachter Vorsatz.",
+      "method": "Werteklärung aus der ACT (Hayes et al.), Best Possible Self (King, 2001) und WOOP / Mentales Kontrastieren mit Umsetzungsintentionen (Oettingen, 2014; Gollwitzer, 1999).",
+      "estimated_minutes": 12,
+      "questions": [
+        {
+          "id": "werte_2027",
+          "type": "multichoice",
+          "prompt": "Welche Werte sollen dich 2027 leiten? (höchstens 3)",
+          "help": "Werte sind keine Ziele, die man abhakt, sondern Richtungen – wie ein Kompass. Frag dich: Wofür möchte ich stehen?",
+          "optional": true,
+          "max_items": 3,
+          "options": [
+            {
+              "id": "verbundenheit",
+              "label": "Verbundenheit"
+            },
+            {
+              "id": "familie",
+              "label": "Familie"
+            },
+            {
+              "id": "freundschaft",
+              "label": "Freundschaft"
+            },
+            {
+              "id": "gesundheit",
+              "label": "Gesundheit"
+            },
+            {
+              "id": "freiheit",
+              "label": "Freiheit"
+            },
+            {
+              "id": "sicherheit",
+              "label": "Sicherheit"
+            },
+            {
+              "id": "kreativitaet",
+              "label": "Kreativität"
+            },
+            {
+              "id": "lernen",
+              "label": "Lernen & Neugier"
+            },
+            {
+              "id": "abenteuer",
+              "label": "Abenteuer"
+            },
+            {
+              "id": "mitgefuehl",
+              "label": "Mitgefühl"
+            },
+            {
+              "id": "ehrlichkeit",
+              "label": "Ehrlichkeit"
+            },
+            {
+              "id": "gerechtigkeit",
+              "label": "Gerechtigkeit"
+            },
+            {
+              "id": "leistung",
+              "label": "Leistung & Wirksamkeit"
+            },
+            {
+              "id": "natur",
+              "label": "Natur"
+            },
+            {
+              "id": "sinn",
+              "label": "Sinn & Spiritualität"
+            },
+            {
+              "id": "humor",
+              "label": "Humor & Leichtigkeit"
+            },
+            {
+              "id": "ruhe",
+              "label": "Ruhe & Gelassenheit"
+            },
+            {
+              "id": "verantwortung",
+              "label": "Verantwortung"
+            }
+          ],
+          "dashboard": "values"
+        },
+        {
+          "id": "best_possible_self",
+          "type": "longtext",
+          "prompt": "Stell dir vor, es ist Dezember 2027 und das Jahr ist so gut gelaufen, wie es realistischerweise möglich war. Beschreibe, wie dein Leben dann aussieht.",
+          "help": "Schreib in der Gegenwart („Ich bin …“, „Ich habe …“) und lass dir ein paar Minuten Zeit. Es geht um ein hoffnungsvolles, aber erreichbares Bild – keinen Druck.",
+          "optional": true,
+          "dashboard": "best_possible_self"
+        },
+        {
+          "id": "woop_wish",
+          "type": "text",
+          "prompt": "W – Wunsch: Was ist dein wichtigster Wunsch für 2027?",
+          "help": "Er sollte herausfordernd, aber machbar sein und in deiner Hand liegen. Ein kurzer Satz, z. B. „Regelmäßig Zeit mit Freunden verbringen“.",
+          "optional": true,
+          "dashboard": "woop"
+        },
+        {
+          "id": "woop_outcome",
+          "type": "text",
+          "prompt": "O – Ergebnis: Was wäre das Schönste daran, wenn sich dieser Wunsch erfüllt?",
+          "help": "Stell es dir kurz lebendig vor. Wie fühlt es sich an?",
+          "optional": true,
+          "dashboard": "woop"
+        },
+        {
+          "id": "woop_obstacle",
+          "type": "text",
+          "prompt": "O – Hindernis: Was in dir könnte dich davon abhalten?",
+          "help": "Gemeint ist ein inneres Hindernis – eine Gewohnheit, ein Gefühl, ein Gedanke (z. B. „Abends bin ich zu müde und sage ab“). Das ist der wichtigste Schritt von WOOP.",
+          "optional": true,
+          "dashboard": "woop"
+        },
+        {
+          "id": "woop_plan",
+          "type": "text",
+          "prompt": "P – Plan: Wenn dieses Hindernis auftaucht, was tust du dann?",
+          "help": "Formuliere es als Wenn-dann-Satz: „Wenn [Hindernis], dann [konkrete Handlung].“",
+          "optional": true,
+          "dashboard": "woop"
+        }
+      ]
+    },
+    {
+      "id": "abschluss",
+      "title": "Mein Jahr in einem Wort",
+      "intro": "Fast geschafft. Zum Schluss verdichtest du dein Jahr – und schaust, wie es dir jetzt geht.",
+      "method": "Verdichtung als Abschlussritual; der bewusst positive, ruhige Schluss nutzt den Peak-End-Effekt (Kahneman et al., 1993), damit die Reflexion selbst gut in Erinnerung bleibt.",
+      "estimated_minutes": 5,
+      "questions": [
+        {
+          "id": "jahr_wort",
+          "type": "text",
+          "prompt": "Wenn 2026 ein Wort wäre – welches?",
+          "help": "Das erste Wort, das kommt, ist oft das richtige. Es muss nicht positiv sein, nur ehrlich.",
+          "optional": true,
+          "dashboard": "year_word"
+        },
+        {
+          "id": "jahr_satz",
+          "type": "text",
+          "prompt": "Und in einem Satz: Was war 2026 für dich?",
+          "help": "Stell dir vor, jemand fragt dich in zehn Jahren nach diesem Jahr.",
+          "optional": true,
+          "dashboard": "year_sentence"
+        },
+        {
+          "id": "wort_2027",
+          "type": "text",
+          "prompt": "Welches Wort soll dich durch 2027 begleiten?",
+          "help": "Ein Leitwort, eine Absicht, ein Gefühl – z. B. „Mut“, „Leichtigkeit“, „Wurzeln“.",
+          "optional": true,
+          "dashboard": "word_2027"
+        },
+        {
+          "id": "abschluss_befinden",
+          "type": "scale",
+          "prompt": "Wie geht es dir jetzt, am Ende deiner Reflexion?",
+          "help": "Vergleiche gern mit deinem Gefühl zu Beginn. Egal, wie die Antwort ausfällt: Danke, dass du dir diese Zeit genommen hast.",
+          "optional": true,
+          "scale": {
+            "min": 1,
+            "max": 10,
+            "min_label": "gar nicht gut",
+            "max_label": "sehr gut"
+          },
+          "dashboard": "closing_mood"
+        }
+      ]
+    }
+  ]
+}

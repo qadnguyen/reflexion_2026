@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--
+    CSP (per <meta>, GitHub Pages erlaubt keine eigenen Header):
+    - Alles nur von der eigenen Origin ('self'); Pyodide liegt selbst gehostet unter vendor/.
+    - 'wasm-unsafe-eval' erlaubt nur das Kompilieren von WebAssembly (Pyodide); eval() von JS-Code bleibt verboten.
+    - Keine Inline-Skripte, keine on*-Attribute, keine Inline-Style-Attribute.
+    - frame-ancestors wirkt per <meta> nicht → Frame-Buster in js/bridge.js.
+    - blob: in img-src nur für Downloads/Vorschauen aus dem eigenen Code.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Reflexion 2026</title>
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+  <script type="module" src="js/bridge.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#step">Zur Frage springen</a>
+
+  <header class="site-header">
+    <p class="brand" data-text="app.title">Reflexion 2026</p>
+    <div class="header-tools app-only">
+      <span id="save-status" class="save-status" role="status" aria-live="polite"></span>
+      <details class="menu" id="app-menu">
+        <summary class="btn small">Menü</summary>
+        <div class="menu-items">
+          <button type="button" class="menu-item" id="menu-print">Drucken / PDF</button>
+          <button type="button" class="menu-item" id="menu-export">Backup speichern</button>
+          <button type="button" class="menu-item" id="menu-import">Backup laden</button>
+          <button type="button" class="menu-item" id="menu-lock" data-text="app.lock">Sperren</button>
+          <hr>
+          <button type="button" class="menu-item danger" id="menu-delete" data-text="delete.button">Alle Daten löschen</button>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <noscript><p class="notice">Diese App braucht JavaScript und WebAssembly. Deine Daten bleiben trotzdem nur auf deinem Gerät.</p></noscript>
+  <div id="fatal" class="notice error" role="alert" hidden>
+    <p>⚠ Die App konnte nicht vollständig geladen werden. Bitte lade die Seite neu.</p>
+  </div>
+
+  <main id="main">
+    <!-- Start (neu): höchstens 3 Sätze und ein Knopf -->
+    <section id="start" class="screen gate" hidden>
+      <h1 tabindex="-1" data-text="start.title">Dein Jahr 2026 – in Ruhe zurückschauen</h1>
+      <div class="lead" data-text="start.text"></div>
+      <button type="button" class="btn primary" id="start-button">Loslegen</button>
+    </section>
+
+    <!-- Passphrase festlegen -->
+    <section id="create" class="screen gate" hidden>
+      <h1 tabindex="-1" data-text="gate.create.title">Lege eine Passphrase fest</h1>
+      <form id="create-form" novalidate>
+        <div class="field">
+          <label for="create-pass" data-text="gate.create.label">Passphrase</label>
+          <input type="password" id="create-pass" autocomplete="new-password" minlength="10" required aria-describedby="create-error create-hint">
+        </div>
+        <div class="field">
+          <label for="create-pass-repeat" data-text="gate.create.label_repeat">Passphrase wiederholen</label>
+          <input type="password" id="create-pass-repeat" autocomplete="new-password" required aria-describedby="create-error">
+        </div>
+        <p id="create-error" class="field-error" hidden></p>
+        <div id="create-hint" class="warning" data-text="gate.create.hint"></div>
+        <button type="submit" class="btn primary" id="create-submit" data-text="gate.create.button">Los geht's</button>
+      </form>
+    </section>
+
+    <!-- Entsperren -->
+    <section id="unlock" class="screen gate" hidden>
+      <h1 tabindex="-1" data-text="gate.unlock.title">Willkommen zurück</h1>
+      <form id="unlock-form" novalidate>
+        <div class="field">
+          <label for="unlock-pass" data-text="gate.unlock.label">Passphrase</label>
+          <input type="password" id="unlock-pass" autocomplete="current-password" required aria-describedby="unlock-error">
+        </div>
+        <p id="unlock-error" class="field-error" role="alert" hidden></p>
+        <button type="submit" class="btn primary" id="unlock-submit" data-text="gate.unlock.button">Entsperren</button>
+      </form>
+      <p class="small"><span data-text="gate.unlock.forgot"></span>
+        <button type="button" class="btn link" id="reset-button" data-text="gate.reset.button">Neu anfangen</button></p>
+    </section>
+
+    <!-- App -->
+    <section id="app" class="screen" hidden>
+      <nav id="chapter-nav" class="chapter-nav" aria-label="Kapitel"></nav>
+      <div id="step" class="step-container"></div>
+    </section>
+    <!-- Druckansicht „Mein Jahr 2026“ (nur im Druck sichtbar, Inhalt aus Python) -->
+    <div id="report" class="report"></div>
+
+    <p class="loading" id="loading" role="status">
+      <span class="spinner" aria-hidden="true"></span>
+      <span data-text="app.loading">Die App wird vorbereitet …</span>
+      <span id="loading-slow" hidden data-text="app.loading_slow"></span>
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <details class="help-offers">
+      <summary data-text="help.title">Wenn es dir gerade nicht gut geht</summary>
+      <div data-text="help.text"></div>
+    </details>
+    <p data-text="footer.privacy"></p>
+    <details class="help-offers privacy-notice">
+      <summary data-text="datenschutz.titel">Datenschutz</summary>
+      <div data-text="datenschutz.text"></div>
+    </details>
+    <p class="sources small">Lebenserwartung: Statistisches Bundesamt (Destatis), Statistischer Bericht – Sterbetafeln 2023/2025, Tabellen 12613-b01/b02, © Statistisches Bundesamt (Destatis), 2026. Vervielfältigung und Verbreitung, auch auszugsweise, mit Quellenangabe gestattet. Eigene Berechnung (lineare Interpolation).<br>
+      Kartengrundlage: Natural Earth (naturalearthdata.com), gemeinfrei. Grenzverläufe ohne Gewähr.<br>
+      Ortsdaten: GeoNames (geonames.org), Lizenz CC BY 4.0 (creativecommons.org/licenses/by/4.0), gefiltert und gekürzt.</p>
+  </footer>
+
+  <!-- Dialoge -->
+  <dialog id="export-dialog" aria-labelledby="export-title">
+    <form id="export-form">
+      <h2 id="export-title" data-text="export.title">Backup speichern</h2>
+      <fieldset class="choices stacked">
+        <legend class="sr-only" data-text="export.title">Backup speichern</legend>
+        <label class="choice"><input type="radio" name="export-kind" value="encrypted" checked> <span data-text="export.encrypted"></span></label>
+        <label class="choice"><input type="radio" name="export-kind" value="readable"> <span data-text="export.readable"></span></label>
+      </fieldset>
+      <div class="warning" data-text="export.hint"></div>
+      <div class="dialog-buttons">
+        <button type="button" class="btn" data-close>Abbrechen</button>
+        <button type="submit" class="btn primary" data-text="export.button">Backup herunterladen</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="import-dialog" aria-labelledby="import-title">
+    <form id="import-form">
+      <h2 id="import-title" data-text="import.title">Backup laden</h2>
+      <div class="field">
+        <label for="import-file" data-text="import.label">Backup-Datei</label>
+        <input type="file" id="import-file" accept=".json,application/json">
+      </div>
+      <div class="field">
+        <label for="import-pass" data-text="import.passphrase">Passphrase der Backup-Datei</label>
+        <input type="password" id="import-pass" autocomplete="off">
+      </div>
+      <p id="import-error" class="field-error" role="alert" hidden></p>
+      <div class="dialog-buttons">
+        <button type="button" class="btn" data-close>Abbrechen</button>
+        <button type="submit" class="btn primary" id="import-submit" data-text="import.button">Backup laden</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-message">
+    <form method="dialog">
+      <div id="confirm-message"></div>
+      <label for="confirm-word" id="confirm-word-label">Tippe zur Bestätigung „löschen“ ein:</label>
+      <input type="text" id="confirm-word" autocomplete="off">
+      <div class="dialog-buttons">
+        <button type="submit" class="btn" value="cancel">Abbrechen</button>
+        <button type="submit" class="btn danger" value="ok">Bestätigen</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

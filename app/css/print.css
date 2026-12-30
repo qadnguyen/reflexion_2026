@@ -1,0 +1,13 @@
+/* Druckansicht „Mein Jahr 2026“ → im Browser „Als PDF speichern“. */
+@page { size: A4 portrait; margin: 15mm; }
+
+:root {
+  --bg: #ffffff; --surface: #ffffff; --text: #000000; --muted: #444444; --line: #999999; --tint: #ffffff;
+}
+
+body { background: #fff; color: #000; font-size: 11pt; }
+.site-header, .site-footer, .chapter-nav, .step-nav, .skip-link, .loading, dialog, .notice, #step { display: none !important; }
+#report { display: block !important; }
+.card, .chart, figure { break-inside: avoid; box-shadow: none; }
+.report-section + .report-section { break-before: page; }
+.report .band-events { display: none; } /* Monatsliste folgt ohnehin */

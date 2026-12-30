@@ -1,0 +1,61 @@
+# --- Nutzerdaten: NIEMALS committen ---------------------------------------
+*.reflexion.json
+*.reflexion.*.json
+reflexion-backup*.json
+reflexion-export*
+*.reflexion.md
+/exports/
+/backups/
+
+# --- Secrets ----------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_ed25519*
+id_rsa*
+
+# --- Python -----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# --- virtuelle Umgebungen ---------------------------------------------------
+.venv/
+venv/
+env/
+
+# --- Test-Artefakte (Playwright) --------------------------------------------
+test-results/
+playwright-report/
+
+# --- Rohdownloads für Build-Skripte (GeoNames, Natural Earth, Pyodide-Archiv) --
+/.cache/
+/scripts/_downloads/
+*.tar.bz2
+alternateNamesV2.zip
+cities*.zip
+
+# --- Editor / Betriebssystem ------------------------------------------------
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+*:Zone.Identifier
+
+# Hinweis: app/vendor/pyodide/ wird bewusst committet (gepinnt, sha256-geprüft).
+
+# UX-Screenshots/Test-Exporte (groß, nur lokal)
+docs/ux_screenshots/*
+!docs/ux_screenshots/*.py
